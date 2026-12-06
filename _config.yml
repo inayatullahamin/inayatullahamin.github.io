@@ -86,8 +86,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: al-folio # blog_name will be displayed in your blog page
-blog_description: a simple whitespace theme for academics
+blog_name: Blogs # blog_name will be displayed in your blog page
+blog_description: Ideas, opinion pieces and reflections on climate, food systems and development policy
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -256,8 +256,8 @@ jekyll-archives:
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: ["climate", "agriculture", "food-security", "governance", "science-diplomacy", "ai"] # topic tags shown on the Blogs page
+display_categories: ["ideas", "opinion", "reflections"] # post types shown on the Blogs page
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar

@@ -4,7 +4,7 @@ permalink: /teaching/
 title: Teaching
 description: Below are the courses I have taught. Click each course to expand and view syllabus, slides, student projects, and other resources.
 nav: true
-nav_order: 4
+nav_order: 6
 ---
 
 ## National University of Sciences & Technology (NUST)

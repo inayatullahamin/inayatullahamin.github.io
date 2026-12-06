@@ -1,94 +1,196 @@
 ---
-layout: page
-title: News & Talks
-permalink: /stories/
-description:
+layout: default
+permalink: /blog/
+title: Blogs
 nav: true
-nav_order: 5 # choose where it appears in the navbar
+nav_order: 5
+pagination:
+  enabled: true
+  collection: posts
+  permalink: /page/:num/
+  per_page: 5
+  sort_field: date
+  sort_reverse: true
+  trail:
+    before: 1 # The number of links before the current page
+    after: 3 # The number of links after the current page
 ---
 
-## 2026
+<div class="post">
 
-- **November 2026** — Became a member of the [Science Diplomacy Hub](https://hub.science-diplomacy.eu/communities/science-diplomacy-hub).
-- **November 2026** — Keynote speaker at Rawalpindi Medical University and at the Global Young Academy and Pakistan Young Academy event for World Science Day for Peace and Development (see Talks below).
-- **November 2026** — Panellist at the International Water Management Institute (IWMI) Annual Conference in Islamabad (see Talks below).
-- **June–August 2026** — Op-eds in *The Friday Times* and *Pakistan Today* on climate insurance for farmers and food prices (see [Publications](/publications/)).
-- **February 2026** — Joined the [Pakistan Institute of Development Economics (PIDE)](https://pide.org.pk/) as Chief of Research and Director of the Centre for Agriculture, Climate Change and Rural Economy (CACCRE).
+{% assign blog_name_size = site.blog_name | size %}
+{% assign blog_description_size = site.blog_description | size %}
 
-## 2025
-<div style="display: flex; align-items: flex-start; gap: 1rem;">
-  <div style="flex: 2;">
-    <p>
-    We are thrilled to share that <strong>NUST’s research idea, <em>“Intelligent Resilience through Active Learning (ResilientSIGHT)”</em></strong>, has been selected as one of the 15 global finalists of the <strong>TECH4Resilience Challenge 2025</strong>, organized by the 
-    <a href="https://www.globalresiliencepartnership.org/announcing-the-finalists-of-the-tech4resilience-challenge/" target="_blank">
-    Global Resilience Partnership (GRP)
-    </a>.
-    </p>
-    <p>
-    The team included <strong>Dr. Inayat Ullah (Team Lead)</strong>, <strong>Dr. Faisal Abbas</strong>, <strong>Dr. Sohail Iqbal</strong>, <strong>Ms. Sheeba Tariq</strong>, and <strong>Mr. Salah ud Din</strong>.
-    </p>
-    <p>
-    Following a <strong>highly competitive selection process</strong>—with over <strong>300 applications</strong> from around the world—the finalists represent some of the most innovative uses of 
-    <strong>technology and artificial intelligence for climate resilience</strong>.
-    </p>
-    <p>
-    Winners will be announced at <strong>COP30</strong> at the <strong>Resilience Hub</strong>, where finalists will compete for up to <strong>USD 50,000</strong> in funding, alongside technical support for implementation, monitoring, and long-term impact.
-    </p>
+{% if blog_name_size > 0 or blog_description_size > 0 %}
+
+  <div class="header-bar">
+    <h1>{{ site.blog_name }}</h1>
+    <h2>{{ site.blog_description }}</h2>
   </div>
-  <div style="flex: 1; text-align: right;">
-    <img src="../assets/img/tech4resilience-poster.png" alt="Tech4Resilience Poster" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+  {% endif %}
+
+{% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 %}
+
+  <div class="tag-category-list">
+    <ul class="p-0 m-0">
+      {% for tag in site.display_tags %}
+        <li>
+          <i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>
+        </li>
+        {% unless forloop.last %}
+          <p>&bull;</p>
+        {% endunless %}
+      {% endfor %}
+      {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
+        <p>&bull;</p>
+      {% endif %}
+      {% for category in site.display_categories %}
+        <li>
+          <i class="fa-solid fa-tag fa-sm"></i> <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">{{ category }}</a>
+        </li>
+        {% unless forloop.last %}
+          <p>&bull;</p>
+        {% endunless %}
+      {% endfor %}
+    </ul>
   </div>
+  {% endif %}
+
+{% assign featured_posts = site.posts | where: "featured", "true" %}
+{% if featured_posts.size > 0 %}
+<br>
+
+<div class="container featured-posts">
+{% assign is_even = featured_posts.size | modulo: 2 %}
+<div class="row row-cols-{% if featured_posts.size <= 2 or is_even == 0 %}2{% else %}3{% endif %}">
+{% for post in featured_posts %}
+<div class="col mb-4">
+<a href="{{ post.url | relative_url }}">
+<div class="card hoverable">
+<div class="row g-0">
+<div class="col-md-12">
+<div class="card-body">
+<div class="float-right">
+<i class="fa-solid fa-thumbtack fa-xs"></i>
+</div>
+<h3 class="card-title text-lowercase">{{ post.title }}</h3>
+<p class="card-text">{{ post.description }}</p>
+
+                    {% if post.external_source == blank %}
+                      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+                    {% else %}
+                      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+                    {% endif %}
+                    {% assign year = post.date | date: "%Y" %}
+
+                    <p class="post-meta">
+                      {{ read_time }} min read &nbsp; &middot; &nbsp;
+                      <a href="{{ year | prepend: '/blog/' | relative_url }}">
+                        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+      </div>
+    </div>
+    <hr>
+
+{% endif %}
+
+  <ul class="post-list">
+
+    {% if page.pagination.enabled %}
+      {% assign postlist = paginator.posts %}
+    {% else %}
+      {% assign postlist = site.posts %}
+    {% endif %}
+
+    {% for post in postlist %}
+
+    {% if post.external_source == blank %}
+      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+    {% else %}
+      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+    {% endif %}
+    {% assign year = post.date | date: "%Y" %}
+    {% assign tags = post.tags | join: "" %}
+    {% assign categories = post.categories | join: "" %}
+
+    <li>
+
+{% if post.thumbnail %}
+
+<div class="row">
+          <div class="col-sm-9">
+{% endif %}
+        <h3>
+        {% if post.redirect == blank %}
+          <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% elsif post.redirect contains '://' %}
+          <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
+          <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        {% else %}
+          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+        {% endif %}
+      </h3>
+      <p>{{ post.description }}</p>
+      <p class="post-meta">
+        {{ read_time }} min read &nbsp; &middot; &nbsp;
+        {{ post.date | date: '%B %d, %Y' }}
+        {% if post.external_source %}
+        &nbsp; &middot; &nbsp; {{ post.external_source }}
+        {% endif %}
+      </p>
+      <p class="post-tags">
+        <a href="{{ year | prepend: '/blog/' | relative_url }}">
+          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+
+          {% if tags != "" %}
+          &nbsp; &middot; &nbsp;
+            {% for tag in post.tags %}
+            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">
+              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+              {% unless forloop.last %}
+                &nbsp;
+              {% endunless %}
+              {% endfor %}
+          {% endif %}
+
+          {% if categories != "" %}
+          &nbsp; &middot; &nbsp;
+            {% for category in post.categories %}
+            <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">
+              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}</a>
+              {% unless forloop.last %}
+                &nbsp;
+              {% endunless %}
+              {% endfor %}
+          {% endif %}
+    </p>
+
+{% if post.thumbnail %}
+
 </div>
 
-## Talks
+  <div class="col-sm-3">
+    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="image">
+  </div>
+</div>
+{% endif %}
+    </li>
 
-### Keynotes, Invited Talks and Panels
+    {% endfor %}
 
-- **Keynote:** _No Cure Without Nutrition: Health Communication, Food Rights and the Doctor's Role in a Climate-Stressed Pakistan_,
-  at _The Cure is in Communication: Doctors' Behaviour as a Public Health Intervention_ (session: Health Communication from a Rights and Ethics Perspective),
-  [Rawalpindi Medical University](https://www.rmur.edu.pk/), Rawalpindi, **November 17, 2026**
-- **Keynote:** _No Resilience Without Nutrition: Why Science Diplomacy Must Put Food Equity at the Heart of Climate Action_,
-  [Global Young Academy](https://globalyoungacademy.net/) and Pakistan Young Academy, World Science Day for Peace and Development, **November 2026**
-- **Panellist:** _From Scarcity to Security: Pathways for Water-Smart Global Food Systems_ (thematic area: Innovation to Impact: Scaling Inclusive Solutions for Climate-Resilient Systems),
-  [IWMI](https://www.iwmi.org/) Annual Conference, _Commitments to Action: Advancing Water Security and Achieving Climate-Resilient Food Systems in Pakistan_, Marriott Hotel, Islamabad, **November 2–6, 2026**
+  </ul>
 
-### Conference Presentations
+{% if page.pagination.enabled %}
+{% include pagination.liquid %}
+{% endif %}
 
-#### 2026
-
-- _International Conference of Young Scientists: Machine Intelligence for Society and for All Sciences_,
-  Global Young Academy (GYA), Constructor University, Bremen, Germany, **June 28 – July 3, 2026**
-
-#### 2024
-
-- _International Conference of Young Scientists: Transformative and Inclusive Science for a Sustainable Future_,
-  National Academy of Sciences, Washington D.C., USA, **May 4–11, 2024**
-
-#### 2023
-
-- _ISEF Research Seminar_, Chey Institute for Advanced Studies (CIAS), Seoul, South Korea, **August 16, 2023**
-- _Asian Economic Development Conference (AEDC): Asia's Recovery and the Future of Globalization_,
-  University of Tokyo, Japan, **July 15–16, 2023**
-- _ADB-IEA Innovative Policy Research Award Session_, ADB Annual Meetings, Incheon, South Korea, **May 5, 2023**
-- _Seminar on Impact Evaluation of Development Interventions in Pakistan: A Case Study of IMU_,
-  School of Economics, Quaid-i-Azam University, Islamabad, **March 31, 2023**
-
-#### 2021
-
-- _Agribusiness Innovations for Sustainable Rural Community Development_,
-  Asian Productivity Organization (Japan), **March 24–26, 2021**
-
-#### 2020
-
-- _IFIP EGOV-CeDEM-ePart 2020 Conference_, Linköping University, Sweden, **September 1–2, 2020**
-
-#### 2019
-
-- _Society for Research on Educational Effectiveness (SREE) 2019 Conference_,
-  Washington D.C., USA, **March 6–9, 2019**
-
-#### 2018
-
-- _Asian and Australasian Society of Labour Economics (AASLE)_, Seoul National University, South Korea, **December 13–15, 2018**
-- _Brown Bag Seminar_, Korea Development Institute (KDI) School of Public Policy and Management, Sejong City, South Korea, **December 4, 2018**
-- _KDI School and 3ie Conference on Impact Evaluation in Development Research_, Seoul, South Korea, **November 22–23, 2018**
+</div>
