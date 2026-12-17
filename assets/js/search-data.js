@@ -106,7 +106,7 @@ ninja.data = [{
           title: 'New PIDE Policy Viewpoint (with Nasir Iqbal): Intersecting Climate and Energy Shocks: Pakistan’s...',
           description: "",
           section: "News",},{id: "news-new-paper-published-in-digital-amp-amp-ai-economic-review-elsevier-gender-disparities-in-digital-financial-inclusion-and-utility-bill-payment-in-emerging-economies-evidence-from-pakistan-bangladesh-and-nigeria-2011-2024-with-mahnoor-najeeb-mahnoor-khokhar-and-m-zunair-aamir",
-          title: 'New paper published in Digital \&amp;amp;amp; AI Economic Review (Elsevier): Gender Disparities in...',
+          title: 'New paper published in Digital &amp;amp;amp; AI Economic Review (Elsevier): Gender Disparities in...',
           description: "",
           section: "News",},{id: "projects-digitization-and-governance",
           title: 'Digitization and Governance',
